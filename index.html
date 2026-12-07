@@ -129,7 +129,7 @@ body.mopen .mnav{transform:none}
 
 /* ---------- 홈 히어로 ---------- */
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
-.hero .bg{position:absolute;inset:0;background:70% center/cover no-repeat;opacity:.55;animation:kb 18s ease-out forwards;transform:scale(1.08)}
+.hero .bg{position:absolute;top:var(--hdr);bottom:0;left:calc(50% - 55vh);right:calc(50% - 55vh);background:50% 0/cover no-repeat;-webkit-mask-image:radial-gradient(closest-side at 50% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 45%,#000 55%,transparent 100%);opacity:.55;animation:kb 18s ease-out forwards;transform:scale(1.08)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 8%,rgba(10,10,11,.75) 45%,rgba(10,10,11,.35) 75%,rgba(10,10,11,.6)),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
 .hero .ct{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:var(--hdr)}
 .hero .tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--pink);margin-bottom:24px}
