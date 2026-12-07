@@ -1330,7 +1330,7 @@ window.SITE = {
   var cblank = S.email ? '' : ' target="_blank" rel="noopener"';
   document.getElementById('hlogo').innerHTML = logo;
   document.getElementById('gnb').innerHTML = GROUPS.map(function(g){ return '<div class="gi" data-g="'+g.key+'"><a href="#'+g.pages[0]+'">'+g.label+'</a><div class="sub">'+g.pages.map(function(p){ return '<a href="#'+p+'">'+PAGES[p].t+'</a>'; }).join('')+'</div></div>'; }).join('');
-  document.getElementById('hact').innerHTML = snsIcons('ico') + (contact?'<a class="btn btn-p sm" href="'+at(contact)+'"'+cblank+' style="margin-left:8px">CONTACT</a>':'') + '<button class="burger" id="burger" aria-label="메뉴 열기"><i></i></button>';
+  document.getElementById('hact').innerHTML = (contact?'<a class="btn btn-p sm" href="'+at(contact)+'"'+cblank+' style="margin-left:8px">CONTACT</a>':'') + '<button class="burger" id="burger" aria-label="메뉴 열기"><i></i></button>';
   var maxSub = Math.max.apply(null, GROUPS.map(function(g){ return g.pages.length; }));
   document.querySelector('.hdr').style.setProperty('--mega', (44 + maxSub*38)+'px');
   document.getElementById('mnav').innerHTML = '<div class="grp"><div class="gt">HOME</div><a href="#home">홈</a></div>'+GROUPS.map(function(g){ return '<div class="grp"><div class="gt">'+g.label+'</div>'+g.pages.map(function(p){ return '<a href="#'+p+'">'+PAGES[p].t+'</a>'; }).join('')+'</div>'; }).join('')+
