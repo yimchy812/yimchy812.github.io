@@ -110,6 +110,7 @@ body.mopen .mnav{transform:none}
 .phero{position:relative;height:420px;display:flex;align-items:flex-end;overflow:hidden;background:#000}
 .phero .bg{position:absolute;inset:0;background:center/cover no-repeat;opacity:.55;transform:scale(1.04);animation:kb 14s ease-out forwards}
 @keyframes kb{to{transform:scale(1)}}
+.grid.vone{grid-template-columns:minmax(0,640px);justify-content:center}
 .phero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.45) 0%,rgba(10,10,11,.2) 40%,var(--bg) 100%),linear-gradient(90deg,rgba(10,10,11,.8),transparent 70%)}
 .phero .ct{position:relative;z-index:2;width:100%;padding-bottom:56px}
 .crumb{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--sub);margin-bottom:18px}
@@ -969,6 +970,7 @@ window.SITE = {
    "pitch": "꿈나무 캠프 총괄 조교, 꿈자람 페스타 댄스 강사, 대학 진로 체험 강사",
    "go": "교육 기록 보기",
    "img": "img/camp.webp",
+   "cardImg": "img/profile.webp",
    "bg": "none",
    "desc": "처음엔 쑥스러워하던 아이들이 무대 위에서 자신감을 찾아가는 순간을 함께해요.",
    "points": [
@@ -1151,7 +1153,7 @@ window.SITE = {
     return '<div class="grid '+cols(it.length,4)+'">'+it.map(function(k){ return '<div class="card kpi rv">'+(k.ic?'<div class="ic">'+k.ic+'</div>':'')+'<div class="v"'+(k.small?' style="font-size:40px"':'')+'>'+num(k)+(k.unit?'<small>'+k.unit+'</small>':'')+'</div>'+(k.l?'<div class="l">'+k.l+'</div>':'')+'</div>'; }).join('')+'</div>'; };
   B.videos = function(b){ var it=list(b.items); if(!it.length) return '';
     var vert = b.vert!==false, c = b.cols || (vert?4:2);
-    return '<div class="grid '+(vert && c===4 ? 'g4 vg4' : 'g'+c)+'">'+it.map(function(x){ return vcard(x, vert); }).join('')+'</div>'; };
+    return '<div class="grid '+(vert && c===4 ? 'g4 vg4' : 'g'+c)+(it.length===1 && !vert ? ' vone' : '')+'">'+it.map(function(x){ return vcard(x, vert); }).join('')+'</div>'; };
   B.cards = function(b){ var it=list(b.items); if(!it.length) return '';
     var st = b.style==='feature' ? 'feature' : 'skill';
     return '<div class="grid '+cols(it.length, b.cols||3)+'">'+it.map(function(c){ return '<div class="card pad '+st+(c.hl?' hl':'')+' rv">'+(c.ic?'<div class="ic">'+c.ic+'</div>':'')+'<h4>'+c.t+'</h4>'+(c.p?'<p>'+c.p+'</p>':'')+'</div>'; }).join('')+'</div>'; };
@@ -1303,7 +1305,7 @@ window.SITE = {
       var body;
       if (b.type==='_pillars') {
         body = '<div class="sh"><div><div class="eb">What I Do</div><h2 class="h2">'+(H.pillarsTitle||'이런 일을 해요')+'</h2></div>'+(H.pillarsDesc?'<p class="desc" style="max-width:420px">'+H.pillarsDesc+'</p>':'')+'</div><div class="grid '+cols(JOBS.length,3)+'">'+JOBS.map(function(j,k){
-          return '<a class="pillar" href="'+at(jobHref(j))+'"><div'+bgAttr(j.img,'bg')+'></div><div class="in"><div class="no">0'+(k+1)+' · '+(j.key||'CAREER')+'</div><h3>'+(j.short||j.title)+'</h3>'+(j.pitch||j.summary?'<p>'+(j.pitch||j.summary)+'</p>':'')+'<span class="go">'+(j.go||'자세히 보기')+'</span></div></a>'; }).join('')+'</div>';
+          return '<a class="pillar" href="'+at(jobHref(j))+'"><div'+bgAttr(j.cardImg||j.img,'bg')+'></div><div class="in"><div class="no">0'+(k+1)+' · '+(j.key||'CAREER')+'</div><h3>'+(j.short||j.title)+'</h3>'+(j.pitch||j.summary?'<p>'+(j.pitch||j.summary)+'</p>':'')+'<span class="go">'+(j.go||'자세히 보기')+'</span></div></a>'; }).join('')+'</div>';
       } else if (b.type==='_intro') {
         var outs = HUB.concat(SNS).slice(0,2);
         body = '<div class="feat"><div class="cover rv" data-go="about">'+imgTag(pic(A.photo), NAME)+'</div><div class="rv"><div class="eb">About</div><h3>'+NAME+'</h3><div class="en">'+(S.role||'')+'</div>'+
